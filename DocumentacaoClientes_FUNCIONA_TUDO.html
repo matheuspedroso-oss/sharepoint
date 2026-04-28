@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação dos Clientes - Braga IT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px 12px 42px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #0078d4;
+            box-shadow: 0 0 0 3px rgba(0, 120, 212, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            border: 1px solid #ddd;
+            background: #f9f9f9;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            border-color: #0078d4;
+            background: #e8f4f8;
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: #0078d4;
+            color: white;
+            border-color: #0078d4;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+            border-color: transparent;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            padding: 28px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 140px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            font-size: 48px;
+        }
+
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        .card-header.cloud {
+            background: linear-gradient(135deg, #0078d4 0%, #00bcf2 100%);
+        }
+
+        .card-header.infra {
+            background: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
+        }
+
+        .card-header.database {
+            background: linear-gradient(135deg, #8764b8 0%, #b4373b 100%);
+        }
+
+        .card-header.security {
+            background: linear-gradient(135deg, #d83b01 0%, #da3b01 100%);
+        }
+
+        .card-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 17px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .card-category {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 5px;
+            background: #f0f0f0;
+            color: #666;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            width: fit-content;
+        }
+
+        .card-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 16px;
+            background: linear-gradient(135deg, #0078d4 0%, #106ebe 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: auto;
+        }
+
+        .card-link:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 16px rgba(0, 120, 212, 0.3);
+            text-decoration: none;
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+            font-size: 16px;
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px 40px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 13px;
+            color: #999;
+            background: #f9f9f9;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .content {
+                padding: 25px;
+            }
+
+            .controls {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .search-box {
+                min-width: 100%;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 16px;
+            }
+
+            .card-header {
+                min-height: 100px;
+                font-size: 32px;
+            }
+        }
+
+        .icon {
+            width: 44px;
+            height: 44px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            animation: fadeIn 0.4s ease;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Documentação dos Clientes</h1>
+            <p>Acesse rapidamente a documentação de todos os clientes Braga IT</p>
+        </div>
+
+        <div class="content">
+            <div class="controls">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Buscar cliente...">
+                </div>
+                <div class="filters" id="filters"></div>
+            </div>
+
+            <div class="gallery" id="gallery">
+                <div class="loading">Carregando...</div>
+            </div>
+            <div class="empty-state" id="emptyState">Nenhum cliente encontrado</div>
+        </div>
+
+        <div class="footer" id="footer"></div>
+    </div>
+
+    <script>
+        // Dados dos clientes
+        const clients = [
+            { id: 1, name: 'Acme Corp', category: 'cloud', url: 'https://docs.acme.com', icon: '☁️' },
+            { id: 2, name: 'TechFlow Solutions', category: 'infra', url: 'https://docs.techflow.com', icon: '⚙️' },
+            { id: 3, name: 'DataVault Inc', category: 'database', url: 'https://docs.datavault.com', icon: '💾' },
+            { id: 4, name: 'SecureNet', category: 'security', url: 'https://docs.securenet.com', icon: '🔒' },
+            { id: 5, name: 'CloudSync Pro', category: 'cloud', url: 'https://docs.cloudsync.com', icon: '☁️' },
+            { id: 6, name: 'NetCore Systems', category: 'infra', url: 'https://docs.netcore.com', icon: '⚙️' },
+            { id: 7, name: 'Analytics Hub', category: 'database', url: 'https://docs.analytics.com', icon: '💾' },
+            { id: 8, name: 'CyberGuard', category: 'security', url: 'https://docs.cyberguard.com', icon: '🔒' },
+            { id: 9, name: 'GlobalCloud', category: 'cloud', url: 'https://docs.globalcloud.com', icon: '☁️' },
+            { id: 10, name: 'ServerPro', category: 'infra', url: 'https://docs.serverpro.com', icon: '⚙️' },
+            { id: 11, name: 'BI Platform', category: 'database', url: 'https://docs.biplatform.com', icon: '💾' },
+            { id: 12, name: 'VPN Shield', category: 'security', url: 'https://docs.vpnshield.com', icon: '🔒' },
+            { id: 13, name: 'EdgeCompute', category: 'cloud', url: 'https://docs.edgecompute.com', icon: '☁️' },
+            { id: 14, name: 'NetworkOps', category: 'infra', url: 'https://docs.networkops.com', icon: '⚙️' },
+            { id: 15, name: 'DataLake', category: 'database', url: 'https://docs.datalake.com', icon: '💾' },
+            { id: 16, name: 'Encryption Pro', category: 'security', url: 'https://docs.encryptionpro.com', icon: '🔒' },
+        ];
+
+        const categories = [
+            { id: 'all', label: 'Todos' },
+            { id: 'cloud', label: 'Cloud' },
+            { id: 'infra', label: 'Infraestrutura' },
+            { id: 'database', label: 'Banco de Dados' },
+            { id: 'security', label: 'Segurança' },
+        ];
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        function renderFilters() {
+            const container = document.getElementById('filters');
+            if (!container) return;
+            
+            container.innerHTML = categories.map(cat => `
+                <button class="filter-btn ${cat.id === 'all' ? 'active' : ''}" 
+                        data-category="${cat.id}">
+                    ${cat.label}
+                </button>
+            `).join('');
+
+            // Adicionar listeners
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    currentFilter = this.getAttribute('data-category');
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    render();
+                });
+            });
+        }
+
+        function getFilteredClients() {
+            return clients.filter(client => {
+                const matchesSearch = client.name.toLowerCase().includes(currentSearch.toLowerCase());
+                const matchesCategory = currentFilter === 'all' || client.category === currentFilter;
+                return matchesSearch && matchesCategory;
+            });
+        }
+
+        function render() {
+            const filtered = getFilteredClients();
+            const gallery = document.getElementById('gallery');
+            const emptyState = document.getElementById('emptyState');
+            const footer = document.getElementById('footer');
+
+            if (!gallery || !emptyState || !footer) return;
+
+            if (filtered.length === 0) {
+                gallery.style.display = 'none';
+                emptyState.style.display = 'block';
+                footer.innerHTML = '';
+                return;
+            }
+
+            gallery.style.display = 'grid';
+            emptyState.style.display = 'none';
+
+            gallery.innerHTML = filtered.map(client => {
+                const categoryLabel = categories.find(c => c.id === client.category)?.label;
+                return `
+                    <div class="card">
+                        <div class="card-header ${client.category}">
+                            ${client.icon}
+                        </div>
+                        <div class="card-body">
+                            <div class="card-title">${client.name}</div>
+                            <span class="card-category">${categoryLabel}</span>
+                            <a href="${client.url}" target="_blank" class="card-link">
+                                Documentação
+                                <svg style="width: 14px; height: 14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            footer.textContent = `${filtered.length} cliente${filtered.length !== 1 ? 's' : ''} encontrado${filtered.length !== 1 ? 's' : ''}`;
+        }
+
+        // Inicializar quando o documento carregar
+        function init() {
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', function(e) {
+                    currentSearch = e.target.value;
+                    render();
+                });
+            }
+
+            renderFilters();
+            render();
+        }
+
+        // Esperar pela inicialização completa
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+
+        // Fallback: Tentar novamente após 500ms
+        setTimeout(() => {
+            if (document.getElementById('gallery').innerHTML.includes('Carregando')) {
+                init();
+            }
+        }, 500);
+    </script>
+</body>
+</html>
